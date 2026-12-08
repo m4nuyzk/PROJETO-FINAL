@@ -1,72 +1,321 @@
-body{
-  font-family: Arial;
-  background:#f4f6f9;
-  margin:0;
+
+/* =========================================
+   FERNASCI HOSPITAL — IDENTIDADE VISUAL
+   Roxo • Preto • Lilás • Branco
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.container{
-  width:90%;
-  max-width:900px;
-  margin:20px auto;
-  background:white;
-  padding:20px;
-  border-radius:12px;
-  box-shadow:0 5px 20px rgba(0,0,0,0.1);
+html {
+  scroll-behavior: smooth;
 }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(116, 55, 190, 0.20), transparent 40%),
+    radial-gradient(ellipse at 85% 85%, rgba(75, 30, 130, 0.18), transparent 40%),
+    linear-gradient(135deg, #080611, #10091d 50%, #080611);
+  color: #f5efff;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* ELEMENTOS DE TEXTO */
+
+h1, h2, h3, h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-size: clamp(25px, 4vw, 36px);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 25px;
+}
+
+h3 {
+  font-size: 19px;
+}
+
+p {
+  color: #c8badb;
+  line-height: 1.7;
+}
+
+label {
+  display: block;
+  color: #e5d7fa;
+  font-weight: 600;
+  margin-top: 15px;
+}
+
+/* CONTAINER PRINCIPAL */
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 30px;
+  background: linear-gradient(145deg, rgba(30, 19, 48, 0.97), rgba(15, 10, 27, 0.98));
+  border: 1px solid rgba(180, 130, 255, 0.22);
+  border-radius: 20px;
+  box-shadow:
+    0 15px 45px rgba(0, 0, 0, 0.4),
+    0 0 35px rgba(125, 55, 210, 0.10);
+  backdrop-filter: blur(15px);
+}
+
+/* CAMPOS DE FORMULÁRIO */
 
 input,
 select,
-textarea,
-button{
-  width:100%;
-  padding:12px;
-  margin-top:10px;
-  border-radius:8px;
-  border:1px solid #ccc;
-  font-size:16px;
+textarea {
+  display: block;
+  width: 100%;
+  padding: 13px 15px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: 1px solid #493365;
+  outline: none;
+  background: #130d20;
+  color: #ffffff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  transition: 0.25s ease;
 }
 
-textarea{
-  min-height:100px;
-  resize:none;
+input::placeholder,
+textarea::placeholder {
+  color: #89799e;
 }
 
-button{
-  background:#3498db;
-  color:white;
-  border:none;
-  cursor:pointer;
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #b47aff;
+  box-shadow: 0 0 0 3px rgba(160, 90, 255, 0.15);
+  background: #1b112c;
 }
 
-button:hover{
-  background:#2980b9;
+select option {
+  background: #1b112c;
+  color: white;
 }
 
-.card{
-  border:1px solid #ddd;
-  padding:15px;
-  margin:15px 0;
-  border-radius:10px;
-  background:white;
-  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+textarea {
+  min-height: 120px;
+  resize: vertical;
 }
 
-.verde{
-  background:#2ecc71;
-  color:white;
-  padding:5px 10px;
-  border-radius:6px;
+/* BOTÕES */
+
+button {
+  display: inline-block;
+  width: 100%;
+  padding: 13px 18px;
+  margin-top: 12px;
+  border: 1px solid #a76aff;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #8d43d6, #6224a5);
+  color: #ffffff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 5px 18px rgba(115, 45, 190, 0.22);
 }
 
-.amarelo{
-  background:#f1c40f;
-  padding:5px 10px;
-  border-radius:6px;
+button:hover {
+  background: linear-gradient(135deg, #a86aff, #7938c5);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(145, 75, 220, 0.35);
 }
 
-.vermelho{
-  background:#e74c3c;
-  color:white;
-  padding:5px 10px;
-  border-radius:6px;
+button:active {
+  transform: scale(0.98);
+}
+
+/* LINKS */
+
+a {
+  color: #c69aff;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+a:hover {
+  color: #e2caff;
+  text-decoration: underline;
+}
+
+/* CARDS */
+
+.card {
+  position: relative;
+  border: 1px solid rgba(174, 125, 235, 0.20);
+  padding: 20px;
+  margin: 18px 0;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #211432, #160e23);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  border-color: rgba(190, 140, 255, 0.48);
+  box-shadow: 0 8px 28px rgba(112, 48, 180, 0.16);
+}
+
+/* STATUS */
+
+.verde,
+.amarelo,
+.vermelho {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.verde {
+  background: rgba(46, 204, 113, 0.15);
+  color: #65e6a1;
+  border: 1px solid rgba(46, 204, 113, 0.35);
+}
+
+.amarelo {
+  background: rgba(241, 196, 15, 0.13);
+  color: #f7d76b;
+  border: 1px solid rgba(241, 196, 15, 0.35);
+}
+
+.vermelho {
+  background: rgba(231, 76, 60, 0.15);
+  color: #ff8279;
+  border: 1px solid rgba(231, 76, 60, 0.35);
+}
+
+/* TABELAS */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #160e23;
+  color: #eee5fa;
+}
+
+th {
+  padding: 15px;
+  text-align: left;
+  background: #392052;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+td {
+  padding: 13px 15px;
+  border-bottom: 1px solid #352443;
+}
+
+tr:hover td {
+  background: rgba(153, 92, 215, 0.08);
+}
+
+/* LINHAS E DIVISÓRIAS */
+
+hr {
+  border: none;
+  border-top: 1px solid rgba(180, 130, 255, 0.2);
+  margin: 22px 0;
+}
+
+/* BARRA DE ROLAGEM */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0712;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #61358b;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9860cc;
+}
+
+/* SELEÇÃO DE TEXTO */
+
+::selection {
+  background: #8d43d6;
+  color: #ffffff;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+
+  .container {
+    width: 100%;
+    margin: 15px auto;
+    padding: 20px;
+    border-radius: 15px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  h2 {
+    font-size: 21px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 15px;
+  }
+
+  .card {
+    padding: 15px;
+  }
 }
