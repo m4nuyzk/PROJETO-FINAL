@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triagem - Hospital Sentinela</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f1f6fa;
+    color: #36566a;
+    padding: 35px 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+}
+
+/* CABEÇALHO */
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.titulo h1 {
+    font-size: 27px;
+    color: #315b78;
+    margin-bottom: 5px;
+}
+
+.titulo p {
+    color: #8299a9;
+    font-size: 14px;
+}
+
+.btn-abrir-tv {
+    background: #5b91b8;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 9px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-abrir-tv:hover {
+    background: #477da5;
+    transform: translateY(-2px);
+}
+
+/* CARDS */
+.pacientes-fila,
+.formulario,
+.resultado-card {
+    background: white;
+    border: 1px solid #e0eaf0;
+    border-radius: 15px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 5px 18px rgba(57, 94, 119, .06);
+}
+
+.secao-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.secao-titulo h2,
+.formulario h2 {
+    font-size: 19px;
+    color: #365d77;
+}
+
+.secao-titulo p {
+    font-size: 12px;
+    color: #91a5b2;
+}
+
+/* FILA */
+#fila-pacientes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.fila-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #f7fafc;
+    border: 1px solid #e2edf2;
+    border-radius: 10px;
+    transition: .2s;
+}
+
+.fila-item:hover {
+    background: #eef6f9;
+    border-color: #bcd5e2;
+}
+
+.fila-item strong {
+    color: #36566a;
+    font-size: 15px;
+}
+
+.fila-item small {
+    display: inline-block;
+    color: #8299a9;
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+.btn-tv {
+    background: #65a990;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.btn-tv:hover {
+    background: #508e78;
+    transform: translateY(-1px);
+}
+
+.btn-atualizar {
+    margin-top: 15px;
+    background: #edf4f8;
+    color: #527991;
+    border: 1px solid #d7e5ed;
+    padding: 9px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-atualizar:hover {
+    background: #dfeef5;
+}
+
+/* FORMULÁRIO */
+.formulario h2 {
+    margin-bottom: 8px;
+}
+
+.descricao {
+    color: #91a5b2;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.campo.completo {
+    grid-column: 1 / -1;
+}
+
+.campo label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #496477;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #d5e2e9;
+    border-radius: 9px;
+    background: #fbfdfe;
+    color: #36566a;
+    font-size: 14px;
+    outline: none;
+    transition: .2s;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    border-color: #5b91b8;
+    box-shadow: 0 0 0 3px rgba(91, 145, 184, .12);
+    background: white;
+}
+
+.campo textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.btn-salvar {
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    border: none;
+    border-radius: 9px;
+    background: #5b91b8;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-salvar:hover {
+    background: #477da5;
+    transform: translateY(-1px);
+}
+
+/* RESULTADO */
+#resultado {
+    margin-top: 18px;
+    padding: 13px;
+    border-radius: 9px;
+    font-weight: 700;
+    text-align: center;
+}
+
+#resultado:empty {
+    display: none;
+}
+
+#resultado.verde {
+    background: #e3f5ec;
+    color: #32815d;
+    border: 1px solid #bce4cf;
+}
+
+#resultado.amarelo {
+    background: #fff5d9;
+    color: #a77b18;
+    border: 1px solid #f0dda3;
+}
+
+#resultado.vermelho {
+    background: #fde9e9;
+    color: #b94e4e;
+    border: 1px solid #f3c5c5;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 650px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .titulo h1 {
+        font-size: 22px;
+    }
+
+    .topo {
+        align-items: flex-start;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .campo.completo {
+        grid-column: auto;
+    }
+
+    .fila-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .btn-tv {
+        width: 100%;
+    }
+
+    .pacientes-fila,
+    .formulario {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="topo">
+        <div class="titulo">
+            <h1>🏥 Triagem Hospitalar</h1>
+            <p>Hospital Sentinela | Avaliação e classificação de pacientes</p>
+        </div>
+
+        <button class="btn-abrir-tv"
+        onclick="window.open('tv.html','_blank')">
+            📺 Abrir Tela da TV
+        </button>
+    </header>
+
+    <section class="pacientes-fila">
+
+        <div class="secao-titulo">
+            <h2>👥 Pacientes aguardando triagem</h2>
+            <p>Pacientes cadastrados no atendimento</p>
+        </div>
+
+        <div id="fila-pacientes">
+            <p style="text-align:center;color:#8299a9;">
+                Carregando pacientes...
+            </p>
+        </div>
+
+        <button class="btn-atualizar" onclick="carregarPacientes()">
+            🔄 Atualizar lista
+        </button>
+
+    </section>
+
+    <section class="formulario">
+
+        <h2>📋 Formulário de Triagem</h2>
+        <p class="descricao">
+            Preencha as informações para registrar a avaliação do paciente.
+        </p>
+
+        <div class="form-grid">
+
+            <div class="campo completo">
+                <label>Nome do paciente</label>
+                <input id="nome" placeholder="Digite o nome completo">
+            </div>
+
+            <div class="campo">
+                <label>Sintoma principal</label>
+                <select id="sintoma">
+                    <option value="">Selecione o sintoma</option>
+                    <option value="dor_leve">Dor leve</option>
+                    <option value="resfriado">Resfriado</option>
+                    <option value="coriza">Coriza</option>
+                    <option value="tosse">Tosse</option>
+                    <option value="febre">Febre</option>
+                    <option value="vomito">Vômito</option>
+                    <option value="diarreia">Diarreia</option>
+                    <option value="falta_ar_moderada">Falta de ar moderada</option>
+                    <option value="falta_ar_grave">Falta de ar grave</option>
+                    <option value="infarto">Suspeita de infarto</option>
+                    <option value="avc">Suspeita de AVC</option>
+                    <option value="convulsao">Convulsão</option>
+                    <option value="hemorragia">Hemorragia</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label>Temperatura corporal (°C)</label>
+                <input id="temp" type="number" step="0.1"
+                placeholder="Ex.: 36.5">
+            </div>
+
+            <div class="campo completo">
+                <label>Alergias</label>
+                <input id="alergia" placeholder="Informe as alergias ou escreva 'Não informado'">
+            </div>
+
+            <div class="campo completo">
+                <label>Observações adicionais</label>
+                <textarea id="observacao"
+                placeholder="Descreva informações importantes sobre o paciente..."></textarea>
+            </div>
+
+        </div>
+
+        <div id="resultado"></div>
+
+        <button class="btn-salvar" onclick="salvar()">
+            ✓ Salvar Triagem
+        </button>
+
+    </section>
+
+</div>
+
+<script>
+
+function carregarPacientes() {
+    fetch("/pacientes")
+        .then(r => r.json())
+        .then(pacientes => {
+
+            const div = document.getElementById("fila-pacientes");
+
+            const fila = pacientes.filter(p => p.status === "triagem");
+
+            if (fila.length === 0) {
+                div.innerHTML = "<p style='color:#8299a9;text-align:center;padding:15px;'>Nenhum paciente aguardando.</p>";
+                return;
+            }
+
+            div.innerHTML = "";
+
+            fila.forEach(p => {
+                const item = document.createElement("div");
+                item.className = "fila-item";
+
+                item.innerHTML = `
+                    <div>
+                        <strong>${p.nome}</strong><br>
+                        <small>CPF: ${p.cpf || "—"} | Tipo: ${p.tipo || "—"}</small>
+                    </div>
+
+                    <button class="btn-tv"
+                    onclick="chamarNaTV('${p.nome}')">
+                        📺 Chamar na TV
+                    </button>
+                `;
+
+                div.appendChild(item);
+            });
+        })
+        .catch(() => {
+            document.getElementById("fila-pacientes").innerHTML =
+                "<p style='color:#bd5555;text-align:center;'>Erro ao carregar pacientes.</p>";
+        });
+}
+
+function chamarNaTV(nome) {
+    fetch("/tv/chamar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            localTipo: "GUICHÊ",
+            localNumero: "01",
+            paciente: nome
+        })
+    })
+    .then(r => r.json())
+    .then(() => {
+        alert("✅ " + nome + " foi chamado na TV para o Guichê 01!");
+    });
+}
+
+function classificarRisco(sintoma, temperatura) {
+    const vermelhos = ["infarto","avc","convulsao","hemorragia","falta_ar_grave"];
+    const amarelos = ["febre","vomito","diarreia","falta_ar_moderada"];
+
+    if (temperatura >= 39) return "vermelho";
+    if (vermelhos.includes(sintoma)) return "vermelho";
+    if (amarelos.includes(sintoma)) return "amarelo";
+
+    return "verde";
+}
+
+function salvar() {
+    const nome = document.getElementById("nome").value;
+    const sintoma = document.getElementById("sintoma").value;
+    const temperatura = Number(document.getElementById("temp").value);
+    const alergia = document.getElementById("alergia").value;
+    const observacao = document.getElementById("observacao").value;
+
+    const risco = classificarRisco(sintoma, temperatura);
+
+    fetch("/triagem", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            nome,
+            sintoma,
+            temperatura,
+            alergia,
+            observacao,
+            risco
+        })
+    })
+    .then(r => r.json())
+    .then(data => {
+        const resultado = document.getElementById("resultado");
+
+        resultado.className = risco;
+        resultado.innerHTML = "Classificação: " + risco.toUpperCase();
+
+        alert("Triagem salva com sucesso!");
+    });
+}
+
+carregarPacientes();
+setInterval(carregarPacientes, 10000);
+
+</script>
+
+</body>
+</html>
